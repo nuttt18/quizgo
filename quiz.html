@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>แบบทดสอบ</title>
+<link rel="stylesheet" href="../css/styles.css">
+<div class="page-header">
+  <h1>Quizgo</h1>
+  <p>แบบทดสอบวิชาคอมพิวเตอร์</p>
+</div>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h2 id="q"></h2>
+<div id="choices"></div>
+<button onclick="next()">ข้อต่อไป</button>
+</div>
+</div>
+
+<script src="../js/quiz.js"></script>
+<script>
+if(!localStorage.getItem("loginUser")){
+  location="index.html";
+}
+</script>
+
+
+</body>
+</html>

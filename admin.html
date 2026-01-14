@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>จัดการข้อสอบ</title>
+<link rel="stylesheet" href="../css/styles.css">
+<div class="page-header">
+  <h1>ADMIN</h1>
+</div>
+</head>
+<body>
+<script>
+if(localStorage.getItem("role") !== "admin"){
+  alert("สำหรับผู้ดูแลระบบเท่านั้น");
+  location="menu.html";
+}
+</script>
+
+<script>
+if(localStorage.getItem("role")!=="admin"){
+  location="index.html";
+}
+</script>
+
+<div class="container">
+<div class="card">
+<h2>เพิ่มข้อสอบ</h2>
+
+<input id="q" placeholder="คำถาม">
+<input id="c1" placeholder="ตัวเลือกที่ 1">
+<input id="c2" placeholder="ตัวเลือกที่ 2">
+<input id="c3" placeholder="ตัวเลือกที่ 3">
+
+<select id="a">
+  <option value="0">ตัวเลือกที่ 1 ถูก</option>
+  <option value="1">ตัวเลือกที่ 2 ถูก</option>
+  <option value="2">ตัวเลือกที่ 3 ถูก</option>
+</select>
+
+<button onclick="addQuiz()">บันทึกข้อสอบ</button>
+<button onclick="location='menu.html'">⬅ กลับ</button>
+
+<hr>
+<h3>ข้อสอบทั้งหมด</h3>
+<div id="list"></div>
+
+</div>
+</div>
+
+<script src="../js/admin.js"></script>
+</body>
+</html>
+

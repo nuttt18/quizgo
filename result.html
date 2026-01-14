@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ผลคะแนน</title>
+<link rel="stylesheet" href="../css/styles.css">
+<div class="page-header">
+  <h1>Quizgo</h1>
+  <p>แบบทดสอบวิชาคอมพิวเตอร์</p>
+</div>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h2>ผลการทดสอบ</h2>
+<p id="result"></p>
+<button onclick="location='menu.html'">กลับเมนู</button>
+</div>
+</div>
+
+<script>
+let score = parseInt(localStorage.getItem("score"));
+let total = parseInt(localStorage.getItem("total"));
+
+let percent = (score / total) * 100;
+let level = "";
+
+if(percent >= 80){
+  level = "ง่าย";
+}else if(percent >= 50){
+  level = "ปานกลาง";
+}else{
+  level = "ยาก";
+}
+
+document.getElementById("result").innerHTML = `
+  คะแนนที่ได้: ${score} / ${total}<br>
+  คิดเป็น ${percent.toFixed(0)}%<br>
+  ระดับความยากของแบบทดสอบ: <b>${level}</b>
+`;
+</script>
+<script>
+if(!localStorage.getItem("loginUser")){
+  location="index.html";
+}
+</script>
+
+
+<button onclick="location='menu.html'">กลับเมนูหลัก</button>
+
+</body>
+</html>

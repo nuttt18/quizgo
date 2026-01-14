@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>เมนูหลัก</title>
+<link rel="stylesheet" href="../css/styles.css">
+<div class="page-header">
+  <h1>Quizgo</h1>
+  <p>แบบทดสอบวิชาคอมพิวเตอร์</p>
+</div>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h1>เมนูหลัก</h1>
+<p>ผู้ใช้งาน: <b id="user"></b></p>
+
+
+    <script>
+        function go() {
+            console.log("The 'go' function was called!");
+            // Add your desired functionality here
+        }
+    </script>
+<button onclick="go('lessons.html')">📘 แผนการสอน</button><br><br>
+<button onclick="go('quiz.html')">📝 แบบทดสอบ</button><br><br>
+<button id="adminBtn" onclick="go('admin.html')">⚙ จัดการข้อสอบ</button><br><br>
+<button onclick="logout()">ออกจากระบบ</button>
+
+</div>
+</div>
+
+<script src="../js/auth.js"></script>
+
+<script>
+// Define the 'go' function to handle navigation
+function go(url) {
+  location.href = url;
+}
+
+if(localStorage.getItem("role") !== "admin"){
+  adminBtn.style.display = "none";
+}
+</script>
+<script>
+if(!localStorage.getItem("loginUser")){
+  location="index.html";
+}
+</script>
+
+<script>
+function go(page){
+  location.href = page;
+}
+</script>
+
+
+</body>
+</html>
+
+
+
+
